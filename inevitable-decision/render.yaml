@@ -1,0 +1,6 @@
+# Optional: Render "Blueprint". You can also create the Static Site by hand from the dashboard.
+services:
+  - type: web
+    name: inevitable-decision
+    runtime: static
+    staticPublishPath: .

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Inevitable Decision | Cats vs. Dogs</title>
+  <meta name="description" content="A live psychology mini-game: you can try to choose dogs, but the cats always win. English project: comparatives and superlatives." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0908'/%3E%3Cg fill='%23f59e0b'%3E%3Cellipse cx='50' cy='64' rx='20' ry='16'/%3E%3Ccircle cx='24' cy='42' r='9'/%3E%3Ccircle cx='42' cy='28' r='9'/%3E%3Ccircle cx='58' cy='28' r='9'/%3E%3Ccircle cx='76' cy='42' r='9'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="feline-backdrop" aria-hidden="true"></div>
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <header class="header" id="header">
+      <div class="feline-badge">
+        <span class="paw-dot"></span>
+        <span>LIVE PSYCHOLOGY TEST</span>
+      </div>
+      <h1 class="main-title">We know what you will choose,<br /><span>you can't fool us</span></h1>
+      <p class="subtitle">Choose wisely. The Feline Council is watching your every move.</p>
+      <p class="legend" aria-label="Grammar color code">
+        Grammar spotlight:
+        <mark class="cmp">comparatives</mark>
+        <mark class="sup">superlatives</mark>
+      </p>
+    </header>
+
+    <section class="arena" id="arena" aria-label="Choose between cats and dogs">
+      <!-- TEAM CATS: grows every time the dog button escapes -->
+      <article class="choice-card cat-card" id="catCard">
+        <div class="media-frame">
+          <img id="catImage" src="" alt="An elegant cat looking at you" />
+          <span class="team-pill cat-pill">TEAM CATS</span>
+        </div>
+        <div class="card-body">
+          <h2>Cats: <mark class="sup">the cutest</mark> &amp; <mark class="sup">the calmest</mark></h2>
+          <p class="card-desc">Quieter, cleaner and more elegant than any other pet.</p>
+          <button type="button" class="btn btn-cat" id="catBtn">
+            <span class="btn-text">Choose Cats</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- TEAM DOGS: runs away and shrinks every time you get close -->
+      <article class="choice-card dog-card" id="dogCard">
+        <div class="media-frame">
+          <img id="dogImage" src="" alt="A cute dog looking at you" />
+          <span class="team-pill dog-pill">TEAM DOGS</span>
+        </div>
+        <div class="card-body">
+          <h2>Dogs: <mark class="cmp">louder</mark> &amp; <mark class="cmp">messier</mark></h2>
+          <p class="card-desc">Earlier walks, muddier paws and a lot of chewed shoes.</p>
+          <button type="button" class="btn btn-dog" id="dogBtn">
+            <span class="btn-text">Choose Dogs</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <div class="taunt-toast" id="tauntToast" role="status" aria-live="polite">
+      <span id="tauntText"></span>
+    </div>
+  </main>
+
+  <!-- Final screen -->
+  <section class="victory-overlay" id="victoryOverlay" aria-hidden="true">
+    <div class="victory-card">
+      <div class="victory-header">
+        <h2>We knew you would make <mark class="sup">the smartest</mark> decision</h2>
+        <p id="statsSummary"></p>
+      </div>
+
+      <div class="victory-photo">
+        <img id="victoryImage" src="" alt="A happy cat celebrating your decision" />
+      </div>
+
+      <div class="grammar-box">
+        <h3>Grammar Spotlight</h3>
+        <table>
+          <thead>
+            <tr><th>Adjective</th><th>Comparative</th><th>Superlative</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>cute</td><td><mark class="cmp">cuter</mark></td><td><mark class="sup">the cutest</mark></td></tr>
+            <tr><td>calm</td><td><mark class="cmp">calmer</mark></td><td><mark class="sup">the calmest</mark></td></tr>
+            <tr><td>big</td><td><mark class="cmp">bigger</mark></td><td><mark class="sup">the biggest</mark></td></tr>
+            <tr><td>small</td><td><mark class="cmp">smaller</mark></td><td><mark class="sup">the smallest</mark></td></tr>
+            <tr><td>messy</td><td><mark class="cmp">messier</mark></td><td><mark class="sup">the messiest</mark></td></tr>
+            <tr><td>elegant</td><td><mark class="cmp">more elegant</mark></td><td><mark class="sup">the most elegant</mark></td></tr>
+            <tr><td>intelligent</td><td><mark class="cmp">more intelligent</mark></td><td><mark class="sup">the most intelligent</mark></td></tr>
+            <tr><td>good</td><td><mark class="cmp">better</mark></td><td><mark class="sup">the best</mark></td></tr>
+            <tr><td>bad</td><td><mark class="cmp">worse</mark></td><td><mark class="sup">the worst</mark></td></tr>
+          </tbody>
+        </table>
+        <p class="grammar-note">
+          Short adjectives take <strong>-er / -est</strong> (big → bigger → the biggest; messy → messier → the messiest).
+          Longer adjectives take <strong>more / the most</strong>. <em>Good</em> and <em>bad</em> are irregular.
+        </p>
+      </div>
+
+      <div class="victory-actions">
+        <button type="button" class="btn btn-cat" id="replayPurrBtn">Hear the purr again</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">Restart the test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional real audio files. If they don't exist, audio.js synthesizes a soft meow and purr. -->
+  <audio id="localPurrAudio" src="assets/audio/purr.mp3" preload="none"></audio>
+  <audio id="localMeowAudio" src="assets/audio/meow.mp3" preload="none"></audio>
+
+  <script src="js/mediaData.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
